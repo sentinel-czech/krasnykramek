@@ -11,9 +11,8 @@ Statický web bez databáze a bez sestavování. Stačí nahrát na GitHub Pages
 ## Co doplnit
 
 - **Větší fotky:** ve složce `fotky` jsou `interier-1.jpg` až `interier-5.jpg`, ale jen do 680 px na šířku. Pokud máte originály, nahrajte je pod stejnými názvy, ideálně šířka 1600 px a do 300 kB. Velká je `interier-4.jpg` (vchod). Když fotka chybí, je na jejím místě logo.
-- **Otevírací doba:** na webu zatím není.
 - **Instagram:** v kontaktu je jen jméno. Až bude známá přesná adresa profilu, udělejte z něj odkaz.
-- **Recenze:** pod fotkami je opsaný stav z Facebooku (100 %, 7 recenzí, prosinec 2026), občas ho aktualizujte. Recenze z Googlu (všech 29 s textem, prosinec 2026) jsou opsané v `index.html`, tři tečky na konci značí text zkrácený už v podkladu. Nahoře se střídají krátké úryvky.
+- **Recenze:** pod fotkami je opsaný stav z Facebooku (100 %, 7 recenzí, prosinec 2026), občas ho aktualizujte. Recenze z Googlu (všech 29 s textem, prosinec 2026) jsou opsané v `index.html`, tři tečky na konci značí text zkrácený už v podkladu. V úzkém pruhu pod fotkami se střídají krátké úryvky, zbytek se rozbalí tlačítkem.
 - **Jiná adresa webu:** pokud web nepoběží na `www.krasnykramekrokycany.cz`, změňte ji v `index.html`, `robots.txt` a `sitemap.xml`.
 
 ## Vyzkoušení na počítači

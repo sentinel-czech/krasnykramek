@@ -38,7 +38,8 @@ function ukazCitat(i) {
 }
 function nastavStridani(ano) {
   bezi = ano;
-  pauza.textContent = ano ? 'Zastavit' : 'Střídat';
+  pauza.classList.toggle('stoji', !ano);
+  pauza.setAttribute('aria-label', ano ? 'Zastavit střídání' : 'Spustit střídání');
 }
 pauza.onclick = () => nastavStridani(!bezi);
 ovladani.querySelector('.predchozi').onclick = () => { nastavStridani(false); ukazCitat(citat - 1); };
@@ -47,6 +48,14 @@ setInterval(() => {
   if (bezi && !document.hidden && !document.querySelector('.citaty:hover')) ukazCitat(citat + 1);
 }, 6000);
 nastavStridani(bezi);
+const rozbalit = ovladani.querySelector('.rozbalit');
+const vsechny = document.getElementById('vsechny-recenze');
+const popisek = rozbalit.textContent;
+rozbalit.onclick = () => {
+  vsechny.hidden = !vsechny.hidden;
+  rozbalit.setAttribute('aria-expanded', !vsechny.hidden);
+  rozbalit.textContent = vsechny.hidden ? popisek : 'Skrýt recenze';
+};
 ovladani.hidden = false;
 
 // Živá mapa OpenStreetMap. Načte se, až když k ní člověk doroluje.
