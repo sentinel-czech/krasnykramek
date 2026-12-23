@@ -21,6 +21,7 @@ Běží na GitHub Pages z kořene větve `main`: https://sentinel-czech.github.i
 - `index.html`: veškerý obsah, metadata a JSON-LD. Logo je v něm jednou jako SVG symboly `#mono` (monogram) a `#napis` (nápis), jinde se vkládá přes `<use>`; `#mono` používá i špendlík vytvářený ve `web.js`. Řádky se symboly jsou velmi dlouhé, při čtení a grepu je ořež.
 - `styl.css`: barvy jsou proměnné v `:root`, obsah všech částí drží uprostřed společný okraj `--okraj` (šířka 1240 px, pozadí jde do krajů), základ je mobilní, širší rozvržení přidávají `@media` na konci (760 a 900 px).
 - `web.js`: prohlížení fotek v `<dialog>`, střídání citátů z recenzí a mapa. Citáty v `.citaty` jsou doslovné úryvky recenzí z `.vsechny`; při změně drž obojí ve shodě.
+- Při každé změně `styl.css` nebo `web.js` zvyš v `index.html` číslo v `?v=`. Pages je nechává 10 minut v mezipaměti a nová stránka se starými styly se rozbije.
 - `vendor/`: lokální kopie Leafletu, neupravovat. Písma jsou také lokální; jediná externí data za běhu jsou dlaždice OpenStreetMap.
 
 **Mapa má dvě vrstvy.** `.nahled` (statický `img/mapa.webp` se špendlíkem) je vidět hned. Leaflet se načte, až když se návštěvník k mapě přiblíží, a teprve po načtení první dlaždice dostane `.mapa` třídu `bezi`, která vrstvy prohodí. Bez připojení tak zůstane obrázek. Odkaz `.zdroj` s uvedením OpenStreetMap musí zůstat, vestavěné uvedení zdroje v Leafletu je vypnuté.

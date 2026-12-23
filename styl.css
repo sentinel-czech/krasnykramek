@@ -96,7 +96,7 @@ blockquote footer{font-size:15px;color:var(--kraft);white-space:nowrap}
 .site{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}
 .site a{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:500;text-decoration:none}
 .site a:hover{text-decoration:underline;text-underline-offset:5px}
-.site svg{width:26px;height:26px}
+.site svg{width:1em;height:1em}
 .sluzby{margin:14px 0 18px;padding-left:1.2em}
 .adresa .akce{justify-content:flex-start;margin-top:16px}
 .mapa{position:relative;isolation:isolate;height:min(120vw,68svh);min-height:340px;overflow:hidden;background:#ddd6cc}
