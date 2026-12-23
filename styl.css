@@ -4,6 +4,8 @@
 :root{
   --cerna:#120d0a; --orech:#2b1a10; --hneda:#5a3820;
   --kraft:#c1986a; --inkoust:#1c130c; --svetla:#f1e6d6;
+  /* obsah drží uprostřed v šířce 1240 px, do krajů se táhne jen pozadí */
+  --okraj:max(clamp(16px,4vw,48px),(100% - 1240px)/2);
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
@@ -17,10 +19,10 @@ a{color:inherit}
 .skryte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* hlavička */
-header{position:sticky;top:0;z-index:1100;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 clamp(12px,4vw,40px);background:var(--cerna)}
-.domu{display:grid;place-items:center;height:48px;padding:0 4px}
+header{position:sticky;top:0;z-index:1100;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 var(--okraj);background:var(--cerna)}
+.domu{display:grid;place-items:center;height:48px;margin-left:-4px;padding:0 4px}
 .domu svg{width:48px;height:34px}
-nav{display:flex}
+nav{display:flex;margin-right:calc(-1*clamp(9px,2vw,18px))}
 nav a{padding:12px clamp(9px,2vw,18px);font-size:16px;text-decoration:none}
 nav a:hover{text-decoration:underline;text-underline-offset:6px}
 
@@ -41,13 +43,12 @@ h1 svg{width:100%;aspect-ratio:6601/840;opacity:.9}
 .akce a:hover{background:var(--hneda);border-color:var(--hneda);color:var(--svetla)}
 
 /* voní, chutná, potěší */
-#hesla{display:grid;gap:36px;padding:clamp(52px,8vw,96px) clamp(20px,6vw,80px);max-width:1320px;margin:auto}
+#hesla{display:grid;gap:36px;padding:clamp(52px,8vw,96px) var(--okraj)}
 #hesla h2{color:var(--kraft)}
 #hesla p{margin-top:10px;max-width:32ch}
 
 /* interiér */
-#interier{padding:clamp(52px,8vw,96px) clamp(16px,4vw,48px);background:var(--orech)}
-#interier h2,.fotky{max-width:1240px;margin-inline:auto}
+#interier{padding:clamp(52px,8vw,96px) var(--okraj);background:var(--orech)}
 .fotky{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
 figure{position:relative;aspect-ratio:1;overflow:hidden;background:var(--hneda)}
 figure:first-child{grid-column:1/-1;aspect-ratio:4/3}
@@ -60,9 +61,8 @@ figure .znak,figure span{display:none}
 .prazdna span{display:block;font-size:15px}
 
 /* recenze: úzký pruh, zbytek se rozbalí do řady */
-#recenze{padding:14px clamp(16px,4vw,48px)}
+#recenze{padding:14px var(--okraj)}
 .pruh{display:grid;gap:4px}
-.pruh,#vsechny-recenze{max-width:1240px;margin:auto}
 blockquote{margin:0}
 blockquote footer{font-size:15px;color:var(--kraft);white-space:nowrap}
 .hvezdy{margin-left:.4em;letter-spacing:.08em}
@@ -85,7 +85,7 @@ blockquote footer{font-size:15px;color:var(--kraft);white-space:nowrap}
 
 /* mapa a kontakt */
 #najdete{color:var(--inkoust);background:url(img/kraft.webp) var(--kraft)}
-.adresa{padding:clamp(48px,7vw,88px) clamp(20px,6vw,80px) 40px;scroll-margin-top:60px}
+.adresa{padding:clamp(48px,7vw,88px) var(--okraj) 40px;scroll-margin-top:60px}
 .adresa address{margin-top:24px;font-size:19px}
 .hodiny{display:grid;grid-template-columns:auto 1fr;gap:2px 24px;margin:22px 0 0;font-weight:500}
 .hodiny dd{margin:0}
@@ -130,8 +130,8 @@ dialog button{position:absolute;width:52px;height:52px;border:0;color:var(--svet
   .zpet,.dalsi{bottom:50%}
 }
 @media(min-width:900px){
-  #najdete{display:grid;grid-template-columns:minmax(360px,5fr) 7fr}
-  .adresa{align-self:center;padding-bottom:clamp(48px,7vw,88px)}
+  #najdete{display:grid;grid-template-columns:minmax(330px,4fr) 8fr;gap:48px;padding:clamp(48px,7vw,88px) var(--okraj)}
+  .adresa{align-self:center;padding:0}
   .mapa{height:auto;min-height:600px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.citaty blockquote{transition:none}}
