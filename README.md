@@ -20,3 +20,5 @@ Statický web bez databáze a bez sestavování. Stačí nahrát na GitHub Pages
 `python3 -m http.server` a otevřít http://localhost:8000. Při otevření souboru dvojklikem se místo živé mapy ukáže její obrázek.
 
 Mapa: Leaflet (licence v `vendor/LICENSE`), data © přispěvatelé OpenStreetMap.
+
+Dřevo na pozadí: Poly Haven, textura `weathered_brown_planks` (CC0), https://polyhaven.com/a/weathered_brown_planks
