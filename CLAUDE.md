@@ -20,7 +20,7 @@ Cílem je GitHub Pages z kořene větve `main` s doménou `www.krasnykramekrokyc
 
 - `index.html`: veškerý obsah, metadata a JSON-LD. Logo je v něm jednou jako SVG symboly `#mono` (monogram) a `#napis` (nápis), jinde se vkládá přes `<use>`; `#mono` používá i špendlík vytvářený ve `web.js`. Řádky se symboly jsou velmi dlouhé, při čtení a grepu je ořež.
 - `styl.css`: barvy jsou proměnné v `:root`, základ je mobilní, širší rozvržení přidávají `@media` na konci (760 a 900 px).
-- `web.js`: prohlížení fotek v `<dialog>` a mapa.
+- `web.js`: prohlížení fotek v `<dialog>`, střídání citátů z recenzí a mapa. Citáty v `.citaty` jsou doslovné úryvky recenzí z `.vsechny`; při změně drž obojí ve shodě.
 - `vendor/`: lokální kopie Leafletu, neupravovat. Písma jsou také lokální; jediná externí data za běhu jsou dlaždice OpenStreetMap.
 
 **Mapa má dvě vrstvy.** `.nahled` (statický `img/mapa.webp` se špendlíkem) je vidět hned. Leaflet se načte, až když se návštěvník k mapě přiblíží, a teprve po načtení první dlaždice dostane `.mapa` třídu `bezi`, která vrstvy prohodí. Bez připojení tak zůstane obrázek. Odkaz `.zdroj` s uvedením OpenStreetMap musí zůstat, vestavěné uvedení zdroje v Leafletu je vypnuté.
