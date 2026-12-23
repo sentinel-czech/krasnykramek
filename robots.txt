@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.krasnykramekrokycany.cz/sitemap.xml
+Sitemap: https://sentinel-czech.github.io/krasnykramek/sitemap.xml
