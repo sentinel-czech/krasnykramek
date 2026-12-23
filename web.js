@@ -24,6 +24,31 @@ dialog.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') ukaz(aktualni + 1);
 });
 
+// Střídání citátů z recenzí. Zastaví ho tlačítko i ruční listování,
+// počká při najetí myší. Při omezených animacích se samo nespustí.
+const citaty = [...document.querySelectorAll('.citaty blockquote')];
+const ovladani = document.querySelector('.ovladani');
+const pauza = ovladani.querySelector('.pauza');
+let citat = 0;
+let bezi = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ukazCitat(i) {
+  citaty[citat].classList.remove('videt');
+  citat = (i + citaty.length) % citaty.length;
+  citaty[citat].classList.add('videt');
+}
+function nastavStridani(ano) {
+  bezi = ano;
+  pauza.textContent = ano ? 'Zastavit' : 'Střídat';
+}
+pauza.onclick = () => nastavStridani(!bezi);
+ovladani.querySelector('.predchozi').onclick = () => { nastavStridani(false); ukazCitat(citat - 1); };
+ovladani.querySelector('.nasledujici').onclick = () => { nastavStridani(false); ukazCitat(citat + 1); };
+setInterval(() => {
+  if (bezi && !document.hidden && !document.querySelector('.citaty:hover')) ukazCitat(citat + 1);
+}, 6000);
+nastavStridani(bezi);
+ovladani.hidden = false;
+
 // Živá mapa OpenStreetMap. Načte se, až když k ní člověk doroluje.
 // Dokud neběží (nebo když je bez připojení), je vidět obrázek mapy.
 const KRAMEK = [49.7427611, 13.5958822];
