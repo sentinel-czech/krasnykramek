@@ -14,7 +14,7 @@ python3 -m http.server   # http://localhost:8000
 
 Mapu zkoušej přes HTTP server: na `file://` se živá mapa záměrně nespouští a zůstává její obrázek.
 
-Cílem je GitHub Pages z kořene větve `main` s doménou `www.krasnykramekrokycany.cz`. Soubory se servírují tak, jak jsou. Cesty k souborům webu piš relativně, aby web fungoval i na `<uzivatel>.github.io/<repo>/`.
+Běží na GitHub Pages z kořene větve `main`: https://sentinel-czech.github.io/krasnykramek/. Vlastní doména `www.krasnykramekrokycany.cz` zatím není nasměrovaná, proto na ni web neodkazuje. Soubory se servírují tak, jak jsou. Cesty k souborům webu piš relativně, aby web fungoval i na `<uzivatel>.github.io/<repo>/`.
 
 ## Architektura
 
@@ -29,10 +29,11 @@ Cílem je GitHub Pages z kořene větve `main` s doménou `www.krasnykramekrokyc
 
 ## Údaje na více místech
 
-- **Doména:** `index.html` (canonical, Open Graph, JSON-LD), `robots.txt`, `sitemap.xml`.
+- **Adresa webu:** `index.html` (canonical, Open Graph, JSON-LD), `robots.txt`, `sitemap.xml`.
 - **Telefon:** `index.html`, 2x v `tel:`, 1x jako text a `telephone` v JSON-LD.
 - **E-mail:** `index.html`, JSON-LD a kontakt (`mailto:` i text).
 - **Instagram a Facebook:** `index.html`, JSON-LD `sameAs` a kontakt (`.site`); Facebook i pod recenzemi.
-- **Otevírací doba:** `index.html`, JSON-LD `openingHoursSpecification` a kontakt (`.hodiny`).
+- **Titulek a popis:** `index.html`, `<title>`, `description`, Open Graph a JSON-LD `description` (popis obsahuje i otevírací dobu).
+- **Otevírací doba:** `index.html`, popis, JSON-LD `openingHoursSpecification` a kontakt (`.hodiny`).
 - **Adresa:** `index.html` (metadata, JSON-LD, úvod, kontakt, popisek mapy, patička) a bublina špendlíku ve `web.js`.
 - **Souřadnice:** `KRAMEK` ve `web.js`, v `index.html` JSON-LD `geo` a odkaz „Naplánovat cestu“. Při posunu je třeba nový i `img/mapa.webp`, špendlík je v jeho středu.
