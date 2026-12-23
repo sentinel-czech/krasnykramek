@@ -59,6 +59,14 @@ figure .znak,figure span{display:none}
 .prazdna .znak{display:block;width:clamp(64px,9vw,104px);aspect-ratio:1612/1137}
 .prazdna span{display:block;font-size:15px}
 
+/* recenze */
+#recenze{padding:clamp(52px,8vw,96px) clamp(20px,6vw,80px);text-align:center}
+.hodnoceni{margin-top:20px}
+.hodnoceni strong{display:block;font-size:clamp(56px,10vw,96px);font-weight:300;line-height:1.1;color:var(--kraft)}
+#recenze .akce a{border-color:var(--kraft)}
+#recenze .plne{background:var(--kraft);color:var(--inkoust)}
+#recenze .akce a:hover{background:var(--hneda);border-color:var(--hneda);color:var(--svetla)}
+
 /* mapa a kontakt */
 #najdete{color:var(--inkoust);background:url(img/kraft.webp) var(--kraft)}
 .adresa{padding:clamp(48px,7vw,88px) clamp(20px,6vw,80px) 40px;scroll-margin-top:60px}
