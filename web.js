@@ -1,3 +1,43 @@
+// Mapa je v souboru první, aby ji nezastavila chyba v ostatních částech.
+// Živá mapa OpenStreetMap. Načte se, až když k ní člověk doroluje.
+// Dokud neběží (nebo když je bez připojení), je vidět obrázek mapy.
+const KRAMEK = [49.7427611, 13.5958822];
+const ram = document.querySelector('.mapa');
+
+function spustMapu() {
+  const styl = document.createElement('link');
+  styl.rel = 'stylesheet';
+  styl.href = 'vendor/leaflet.css';
+  // Na začátek hlavičky, aby úpravy vzhledu mapy ve styl.css měly přednost.
+  document.head.prepend(styl);
+  const skript = document.createElement('script');
+  skript.src = 'vendor/leaflet.js';
+  skript.onload = () => {
+    const mapa = L.map('ziva-mapa', { zoomControl: false, scrollWheelZoom: false, attributionControl: false }).setView(KRAMEK, 18);
+    L.control.zoom({ zoomInTitle: 'Přiblížit', zoomOutTitle: 'Oddálit' }).addTo(mapa);
+    const dlazdice = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxNativeZoom: 19, // podrobnější dlaždice OpenStreetMap nemá, dál se jen zvětšují
+      maxZoom: 20,
+      referrerPolicy: 'strict-origin-when-cross-origin'
+    }).addTo(mapa);
+    dlazdice.once('tileload', () => ram.classList.add('bezi'));
+    const ikona = L.divIcon({
+      html: '<div class="spendlik"><svg aria-hidden="true"><use href="#mono"/></svg></div>',
+      iconSize: [58, 72], iconAnchor: [29, 72], popupAnchor: [0, -68]
+    });
+    L.marker(KRAMEK, { icon: ikona, title: 'Krásný krámek', alt: 'Krásný krámek' }).addTo(mapa)
+      .bindPopup('<strong>Krásný krámek</strong><br>Masarykovo náměstí 86<br>337 01 Rokycany');
+  };
+  document.body.append(skript);
+}
+// Z disku (file://) server OpenStreetMap dlaždice nevydá, tam zůstane obrázek.
+if (location.protocol.startsWith('http')) {
+  const hlidac = new IntersectionObserver(z => {
+    if (z.some(x => x.isIntersecting)) { hlidac.disconnect(); spustMapu(); }
+  }, { rootMargin: '300px' });
+  hlidac.observe(ram);
+}
+
 // Zvětšení fotek
 const dialog = document.getElementById('zvetseni');
 const velka = dialog.querySelector('img');
@@ -57,42 +97,3 @@ rozbalit.onclick = () => {
   rozbalit.textContent = vsechny.hidden ? popisek : 'Skrýt recenze';
 };
 ovladani.hidden = false;
-
-// Živá mapa OpenStreetMap. Načte se, až když k ní člověk doroluje.
-// Dokud neběží (nebo když je bez připojení), je vidět obrázek mapy.
-const KRAMEK = [49.7427611, 13.5958822];
-const ram = document.querySelector('.mapa');
-
-function spustMapu() {
-  const styl = document.createElement('link');
-  styl.rel = 'stylesheet';
-  styl.href = 'vendor/leaflet.css';
-  // Před styl.css, aby úpravy vzhledu mapy v něm měly přednost.
-  document.querySelector('link[href^="styl.css"]').before(styl);
-  const skript = document.createElement('script');
-  skript.src = 'vendor/leaflet.js';
-  skript.onload = () => {
-    const mapa = L.map('ziva-mapa', { zoomControl: false, scrollWheelZoom: false, attributionControl: false }).setView(KRAMEK, 18);
-    L.control.zoom({ zoomInTitle: 'Přiblížit', zoomOutTitle: 'Oddálit' }).addTo(mapa);
-    const dlazdice = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxNativeZoom: 19, // podrobnější dlaždice OpenStreetMap nemá, dál se jen zvětšují
-      maxZoom: 20,
-      referrerPolicy: 'strict-origin-when-cross-origin'
-    }).addTo(mapa);
-    dlazdice.once('tileload', () => ram.classList.add('bezi'));
-    const ikona = L.divIcon({
-      html: '<div class="spendlik"><svg aria-hidden="true"><use href="#mono"/></svg></div>',
-      iconSize: [58, 72], iconAnchor: [29, 72], popupAnchor: [0, -68]
-    });
-    L.marker(KRAMEK, { icon: ikona, title: 'Krásný krámek', alt: 'Krásný krámek' }).addTo(mapa)
-      .bindPopup('<strong>Krásný krámek</strong><br>Masarykovo náměstí 86<br>337 01 Rokycany');
-  };
-  document.body.append(skript);
-}
-// Z disku (file://) server OpenStreetMap dlaždice nevydá, tam zůstane obrázek.
-if (location.protocol.startsWith('http')) {
-  const hlidac = new IntersectionObserver(z => {
-    if (z.some(x => x.isIntersecting)) { hlidac.disconnect(); spustMapu(); }
-  }, { rootMargin: '300px' });
-  hlidac.observe(ram);
-}
