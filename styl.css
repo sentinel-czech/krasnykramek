@@ -93,13 +93,14 @@ blockquote footer{font-size:15px;color:var(--kraft);white-space:nowrap}
 .telefon{display:inline-block;margin-top:14px;padding:6px 0;font-size:clamp(28px,4vw,36px);font-weight:600;text-decoration:none;white-space:nowrap}
 .telefon:hover{text-decoration:underline;text-underline-offset:6px}
 .email{display:inline-block;padding:10px 0;font-size:19px;font-weight:500;text-underline-offset:5px;overflow-wrap:anywhere}
-.site{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}
-.site a{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:500;text-decoration:none}
+.aktuality{margin-top:12px}
+.site{display:grid;justify-items:start}
+.site a{display:flex;align-items:center;gap:9px;min-height:40px;font-weight:500;text-decoration:none}
 .site a:hover{text-decoration:underline;text-underline-offset:5px}
 .site svg{width:1em;height:1em}
 .sluzby{margin:14px 0 18px;padding-left:1.2em}
 .adresa .akce{justify-content:flex-start;margin-top:16px}
-.mapa{position:relative;isolation:isolate;height:min(120vw,68svh);min-height:340px;overflow:hidden;background:#ddd6cc}
+.mapa{margin:0 var(--okraj) 40px;border:4px solid var(--hneda);position:relative;isolation:isolate;height:min(120vw,68svh);min-height:340px;overflow:hidden;background:#ddd6cc}
 .nahled,#ziva-mapa{position:absolute;inset:0;filter:sepia(.32)}
 .nahled{background:url(img/mapa.webp) center/max(100%,952px) auto;background-size:cover}
 #ziva-mapa{visibility:hidden;filter:none}
@@ -112,7 +113,10 @@ blockquote footer{font-size:15px;color:var(--kraft);white-space:nowrap}
 .spendlik svg{width:40px;height:28px;margin:auto}
 .leaflet-div-icon{background:none;border:0}
 .mapa .leaflet-popup-content{font:500 15px/1.5 Montserrat,sans-serif;color:var(--inkoust)}
-.mapa .leaflet-bar a{width:44px;height:44px;line-height:44px;color:var(--inkoust)}
+.mapa .leaflet-bar{border:0;box-shadow:0 1px 5px #0006}
+.mapa .leaflet-bar a{width:44px;height:44px;line-height:44px;color:var(--svetla);background:var(--orech);border-color:var(--hneda)}
+.mapa .leaflet-bar a:hover{background:var(--hneda)}
+.mapa .leaflet-bar a.leaflet-disabled{color:#f1e6d666;background:var(--orech)}
 .zdroj{position:absolute;right:0;bottom:0;z-index:500;padding:4px 8px;font-size:13px;color:#1c130c;background:#fffc}
 
 body>footer{display:grid;gap:16px;justify-items:center;padding:52px 20px;text-align:center}
@@ -136,6 +140,6 @@ dialog button{position:absolute;width:52px;height:52px;border:0;color:var(--svet
 @media(min-width:900px){
   #najdete{display:grid;grid-template-columns:minmax(330px,4fr) 8fr;gap:48px;padding:clamp(48px,7vw,88px) var(--okraj)}
   .adresa{align-self:center;padding:0}
-  .mapa{height:auto;min-height:600px}
+  .mapa{height:auto;min-height:600px;margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.citaty blockquote{transition:none}}

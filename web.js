@@ -72,9 +72,11 @@ function spustMapu() {
   const skript = document.createElement('script');
   skript.src = 'vendor/leaflet.js';
   skript.onload = () => {
-    const mapa = L.map('ziva-mapa', { scrollWheelZoom: false, attributionControl: false }).setView(KRAMEK, 18);
+    const mapa = L.map('ziva-mapa', { zoomControl: false, scrollWheelZoom: false, attributionControl: false }).setView(KRAMEK, 18);
+    L.control.zoom({ zoomInTitle: 'Přiblížit', zoomOutTitle: 'Oddálit' }).addTo(mapa);
     const dlazdice = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
+      maxNativeZoom: 19, // podrobnější dlaždice OpenStreetMap nemá, dál se jen zvětšují
+      maxZoom: 20,
       referrerPolicy: 'strict-origin-when-cross-origin'
     }).addTo(mapa);
     dlazdice.once('tileload', () => ram.classList.add('bezi'));
