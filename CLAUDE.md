@@ -1,0 +1,36 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Projekt
+
+Jednostránkový statický web obchodu Krásný krámek v Rokycanech. Čisté HTML, CSS a JS bez sestavování, závislostí z npm, linteru a testů. Texty, komentáře, třídy, id i názvy funkcí jsou česky (bez diakritiky v identifikátorech); drž se toho.
+
+## Spuštění a nasazení
+
+```bash
+python3 -m http.server   # http://localhost:8000
+```
+
+Mapu zkoušej přes HTTP server: na `file://` se živá mapa záměrně nespouští a zůstává její obrázek.
+
+Cílem je GitHub Pages z kořene větve `main` s doménou `www.krasnykramekrokycany.cz`. Soubory se servírují tak, jak jsou. Cesty k souborům webu piš relativně, aby web fungoval i na `<uzivatel>.github.io/<repo>/`.
+
+## Architektura
+
+- `index.html`: veškerý obsah, metadata a JSON-LD. Logo je v něm jednou jako SVG symboly `#mono` (monogram) a `#napis` (nápis), jinde se vkládá přes `<use>`; `#mono` používá i špendlík vytvářený ve `web.js`. Řádky se symboly jsou velmi dlouhé, při čtení a grepu je ořež.
+- `styl.css`: barvy jsou proměnné v `:root`, základ je mobilní, širší rozvržení přidávají `@media` na konci (760 a 900 px).
+- `web.js`: prohlížení fotek v `<dialog>` a mapa.
+- `vendor/`: lokální kopie Leafletu, neupravovat. Písma jsou také lokální; jediná externí data za běhu jsou dlaždice OpenStreetMap.
+
+**Mapa má dvě vrstvy.** `.nahled` (statický `img/mapa.webp` se špendlíkem) je vidět hned. Leaflet se načte, až když se návštěvník k mapě přiblíží, a teprve po načtení první dlaždice dostane `.mapa` třídu `bezi`, která vrstvy prohodí. Bez připojení tak zůstane obrázek. Odkaz `.zdroj` s uvedením OpenStreetMap musí zůstat, vestavěné uvedení zdroje v Leafletu je vypnuté.
+
+**Chybějící fotka je podporovaný stav.** `onerror` u `<img>` odstraní tlačítko a dá `<figure>` třídu `prazdna`, která ukáže logo. Prohlížení prochází jen `.fotky img`, takže odstraněné fotky přeskočí. První `<figure>` je velká.
+
+## Údaje na více místech
+
+- **Doména:** `index.html` (canonical, Open Graph, JSON-LD), `robots.txt`, `sitemap.xml`.
+- **Telefon:** `index.html`, 2x v `tel:`, 1x jako text a `telephone` v JSON-LD.
+- **E-mail:** `index.html`, JSON-LD a kontakt (`mailto:` i text).
+- **Adresa:** `index.html` (metadata, JSON-LD, úvod, kontakt, popisek mapy, patička) a bublina špendlíku ve `web.js`.
+- **Souřadnice:** `KRAMEK` ve `web.js`, v `index.html` JSON-LD `geo` a odkaz „Naplánovat cestu“. Při posunu je třeba nový i `img/mapa.webp`, špendlík je v jeho středu.
