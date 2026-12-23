@@ -41,6 +41,12 @@
     "addressCountry": "CZ"
   },
   "geo": { "@type": "GeoCoordinates", "latitude": 49.7427611, "longitude": 13.5958822 },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  },
   "sameAs": ["https://www.facebook.com/krasnykramekrokycany/"],
   "hasMap": "https://www.openstreetmap.org/node/2304944789"
 }
@@ -108,18 +114,24 @@
 
   <section id="recenze">
     <h2 class="skryte">Co o nás říkají</h2>
-    <div class="citaty">
-      <blockquote class="videt"><p>„Krásné, útulné, kávou provoněné místo, které má duši“</p><footer>Anna <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
-      <blockquote><p>„Tak dobrou kávu už jsem dlouho neměla.“</p><footer>Sarka <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
-      <blockquote><p>„Krásná atmosféra, příjemná obsluha a chuť kávy naprosto dokonalá“</p><footer>Martina <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
-      <blockquote><p>„Dort i capuccino byly výborné.“</p><footer>Jana <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
-      <blockquote><p>„Trošku jiná kavárna.“</p><footer>Richard <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
-      <blockquote><p>„Chválím kvalitní pralinky a fajnovou atmosféru.“</p><footer>Jary <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
+    <div class="pruh">
+      <div class="citaty">
+        <blockquote class="videt"><p>„Krásné, útulné, kávou provoněné místo, které má duši“</p><footer>Anna <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
+        <blockquote><p>„Tak dobrou kávu už jsem dlouho neměla.“</p><footer>Sarka <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
+        <blockquote><p>„Krásná atmosféra, příjemná obsluha a chuť kávy naprosto dokonalá“</p><footer>Martina <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
+        <blockquote><p>„Dort i capuccino byly výborné.“</p><footer>Jana <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
+        <blockquote><p>„Trošku jiná kavárna.“</p><footer>Richard <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
+        <blockquote><p>„Chválím kvalitní pralinky a fajnovou atmosféru.“</p><footer>Jary <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
+      </div>
+      <div class="ovladani" hidden>
+        <button type="button" class="predchozi" aria-label="Předchozí recenze">‹</button>
+        <button type="button" class="pauza" aria-label="Zastavit střídání"></button>
+        <button type="button" class="nasledujici" aria-label="Další recenze">›</button>
+        <button type="button" class="rozbalit" aria-expanded="false" aria-controls="vsechny-recenze">Číst recenze (29)</button>
+      </div>
     </div>
-    <p class="ovladani" hidden><button type="button" class="predchozi" aria-label="Předchozí recenze">‹</button><button type="button" class="pauza">Zastavit</button><button type="button" class="nasledujici" aria-label="Další recenze">›</button></p>
-    <details>
-      <summary>Přečíst všech 29 slovních recenzí</summary>
-      <div class="vsechny">
+    <div id="vsechny-recenze" hidden>
+      <div class="vsechny" tabindex="0" role="group" aria-label="Recenze z Googlu, posouvejte do strany">
         <blockquote lang="en"><p>'Krásný krámek' (the name in the translation means 'The Beautiful shop') is an exceptional small shop in Rokycany City. Despite finding good service in a few …</p><footer lang="cs">Václav <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
         <blockquote><p>Super místo a jediná kavárna v Rokycanech, kde dostanete filtrovanou kávu. Obsluha je vždy milá a celkově se zde člověk cítí dobře. Rádi sem chodíme :) …</p><footer lang="cs">Zdeněk <span class="hvezdy" role="img" aria-label="4 z 5 hvězdiček">★★★★☆</span></footer></blockquote>
         <blockquote><p>Přesně tento typ kaváren mám nejraději. Krásné, útulné, kávou provoněné místo, které má duši 😊 Výborná káva, škoda že vás nemáme blíž 🤭</p><footer lang="cs">Anna <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
@@ -150,8 +162,8 @@
         <blockquote><p>Úžasný krámek...🍀❤️</p><footer lang="cs">Jana <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
         <blockquote><p>Útulné místo doporučuji</p><footer lang="cs">Dan <span class="hvezdy" role="img" aria-label="5 z 5 hvězdiček">★★★★★</span></footer></blockquote>
       </div>
-    </details>
-    <p class="odkazy"><a href="https://share.google/JjZTIOjqWGtfcvCRU" target="_blank" rel="noopener">Recenze na Googlu</a> <a href="https://www.facebook.com/krasnykramekrokycany/" target="_blank" rel="noopener">Na Facebooku nás doporučuje 100 % lidí (7 recenzí)</a></p>
+      <p class="odkazy"><a href="https://share.google/JjZTIOjqWGtfcvCRU" target="_blank" rel="noopener">Recenze na Googlu</a> <a href="https://www.facebook.com/krasnykramekrokycany/" target="_blank" rel="noopener">Na Facebooku nás doporučuje 100 % lidí (7 recenzí)</a></p>
+    </div>
   </section>
 
   <section id="najdete">
@@ -162,6 +174,11 @@
         Masarykovo náměstí 86<br>
         337 01 Rokycany
       </address>
+      <dl class="hodiny">
+        <dt>Pondělí–sobota</dt><dd>9–18 hodin</dd>
+        <dt>Neděle</dt><dd>zavřeno</dd>
+      </dl>
+      <p class="svatky">O svátcích se otevírací doba může lišit.</p>
       <p><a class="telefon" href="tel:+420734671401">734 671 401</a></p>
       <p><a class="email" href="mailto:krasnykramek@seznam.cz">krasnykramek@seznam.cz</a></p>
       <p>Instagram: Krásný krámek</p>
