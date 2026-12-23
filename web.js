@@ -67,7 +67,8 @@ function spustMapu() {
   const styl = document.createElement('link');
   styl.rel = 'stylesheet';
   styl.href = 'vendor/leaflet.css';
-  document.head.append(styl);
+  // Před styl.css, aby úpravy vzhledu mapy v něm měly přednost.
+  document.querySelector('link[href="styl.css"]').before(styl);
   const skript = document.createElement('script');
   skript.src = 'vendor/leaflet.js';
   skript.onload = () => {
