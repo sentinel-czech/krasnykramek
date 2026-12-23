@@ -1,0 +1,23 @@
+# Krásný krámek Rokycany
+
+Statický web bez databáze a bez sestavování. Stačí nahrát na GitHub Pages.
+
+## Nasazení
+
+1. Nahrajte obsah této složky do kořene repozitáře (větev `main`).
+2. Settings > Pages > Deploy from a branch > `main` / `(root)`.
+3. Vlastní doména: Settings > Pages > Custom domain, `www.krasnykramekrokycany.cz`, a u správce domény CNAME záznam `www` na `<uzivatel>.github.io`.
+
+## Co doplnit
+
+- **Větší fotky:** ve složce `fotky` jsou `interier-1.jpg` až `interier-5.jpg`, ale jen do 680 px na šířku. Pokud máte originály, nahrajte je pod stejnými názvy, ideálně šířka 1600 px a do 300 kB. První je velká. Když fotka chybí, je na jejím místě logo.
+- **Otevírací doba:** na webu zatím není.
+- **Instagram:** v kontaktu je jen jméno. Až bude známá přesná adresa profilu, udělejte z něj odkaz.
+- **Recenze:** „100 % (7 recenzí)“ v kontaktu je opsaný stav z prosince 2026, občas ho aktualizujte.
+- **Jiná adresa webu:** pokud web nepoběží na `www.krasnykramekrokycany.cz`, změňte ji v `index.html`, `robots.txt` a `sitemap.xml`.
+
+## Vyzkoušení na počítači
+
+`python3 -m http.server` a otevřít http://localhost:8000. Při otevření souboru dvojklikem se místo živé mapy ukáže její obrázek.
+
+Mapa: Leaflet (licence v `vendor/LICENSE`), data © přispěvatelé OpenStreetMap.
