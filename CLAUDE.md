@@ -32,6 +32,7 @@ Cílem je GitHub Pages z kořene větve `main` s doménou `www.krasnykramekrokyc
 - **Doména:** `index.html` (canonical, Open Graph, JSON-LD), `robots.txt`, `sitemap.xml`.
 - **Telefon:** `index.html`, 2x v `tel:`, 1x jako text a `telephone` v JSON-LD.
 - **E-mail:** `index.html`, JSON-LD a kontakt (`mailto:` i text).
+- **Instagram a Facebook:** `index.html`, JSON-LD `sameAs` a kontakt (`.site`); Facebook i pod recenzemi.
 - **Otevírací doba:** `index.html`, JSON-LD `openingHoursSpecification` a kontakt (`.hodiny`).
 - **Adresa:** `index.html` (metadata, JSON-LD, úvod, kontakt, popisek mapy, patička) a bublina špendlíku ve `web.js`.
 - **Souřadnice:** `KRAMEK` ve `web.js`, v `index.html` JSON-LD `geo` a odkaz „Naplánovat cestu“. Při posunu je třeba nový i `img/mapa.webp`, špendlík je v jeho středu.
